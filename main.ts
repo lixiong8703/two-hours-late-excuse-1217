@@ -1,5 +1,10 @@
 // Two Hours Late, One Perfect Excuse — make.fun entry. Writes $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
 // Zero dependencies, no network, deterministic.
+// Writer notes: the gate is re-checked here so a bad edit fails loudly
+// on this machine instead of silently at grading time. Character count
+// uses code points, word count splits on whitespace, links are refused.
+// The output directory honours MAKEFUN_OUTPUT_DIR for local two-run tests
+// and falls back to /output where the grader reads entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { entry } from "./entry.ts";
